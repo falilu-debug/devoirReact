@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-fond font-sans text-texte antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .panneau {
+    @apply rounded-xl border border-bordure bg-carte;
+  }
+
+  .btn-principal {
+    @apply inline-flex items-center justify-center rounded-md bg-ambre px-4 py-2 font-semibold text-fond transition hover:bg-ambre-clair focus:outline-none focus-visible:ring-2 focus-visible:ring-ambre focus-visible:ring-offset-2 focus-visible:ring-offset-fond;
+  }
+
+  .btn-secondaire {
+    @apply inline-flex items-center justify-center rounded-md border border-bordure px-4 py-2 font-medium text-texte transition hover:border-doux focus:outline-none focus-visible:ring-2 focus-visible:ring-ambre;
+  }
+
+  .champ {
+    @apply w-full rounded-md border border-bordure bg-[#1a1f27] px-3 py-2 text-texte placeholder:text-[#6f7787] focus:border-ambre focus:outline-none focus:ring-2 focus:ring-ambre/30;
+  }
+
+  .champ-erreur {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-400/30;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-doux;
+  }
+
+  .texte-erreur {
+    @apply mt-1 text-sm text-red-300;
+  }
+}
